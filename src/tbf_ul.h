@@ -94,11 +94,6 @@ struct gprs_rlcmac_ul_tbf : public gprs_rlcmac_tbf {
 	void contention_resolution_start(void);
 	void contention_resolution_success(void);
 
-	/* Please note that all variables here will be reset when changing
-	 * from WAIT RELEASE back to FLOW state (re-use of TBF).
-	 * All states that need reset must be in this struct, so this is why
-	 * variables are in both (dl and ul) structs and not outside union.
-	 */
 	int32_t m_rx_counter; /* count all received blocks */
 	uint8_t m_usf[8];	/* list USFs per PDCH (timeslot), initialized to USF_INVALID */
 	bool m_contention_resolution_done; /* set after done */
@@ -113,11 +108,6 @@ struct gprs_rlcmac_ul_tbf : public gprs_rlcmac_tbf {
 protected:
 	void maybe_schedule_uplink_acknack(const gprs_rlc_data_info *rlc, bool countdown_finished);
 
-	/* Please note that all variables below will be reset when changing
-	 * from WAIT RELEASE back to FLOW state (re-use of TBF).
-	 * All states that need reset must be in this struct, so this is why
-	 * variables are in both (dl and ul) structs and not outside union.
-	 */
 	gprs_rlc_ul_window m_window;
 };
 
