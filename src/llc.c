@@ -103,7 +103,7 @@ void llc_put_frame(struct gprs_llc *llc, const uint8_t *data, size_t len)
 
 void llc_append_frame(struct gprs_llc *llc, const uint8_t *data, size_t len)
 {
-	/* TODO: bounds check */
+	OSMO_ASSERT(len <= llc_remaining_space(llc));
 	memcpy(llc->frame + llc->length, data, len);
 	llc->length += len;
 }

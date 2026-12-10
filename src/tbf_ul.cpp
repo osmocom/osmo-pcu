@@ -129,6 +129,7 @@ gprs_rlcmac_ul_tbf::gprs_rlcmac_ul_tbf(struct gprs_rlcmac_bts *bts_, GprsMs *ms)
 	gprs_rlcmac_tbf(bts_, ms, GPRS_RLCMAC_UL_TBF),
 	m_rx_counter(0),
 	m_contention_resolution_done(true),
+	m_llc_discard(false),
 	m_ul_gprs_ctrs(NULL),
 	m_ul_egprs_ctrs(NULL)
 {
@@ -179,6 +180,17 @@ int gprs_rlcmac_ul_tbf::assemble_forward_llc(const gprs_rlc_data *_data)
 	for (i = 0; i < num_frames; i++) {
 		frame = frames + i;
 
+		if (m_llc_discard) {
+			/* Drop the remaining chunks of an oversized LLC PDU */
+			if (frame->is_complete) {
+				LOGPTBFUL(this, LOGL_DEBUG, "Frame %d completes the discarded "
+					  "oversized LLC PDU\n", i + 1);
+				m_llc_discard = false;
+				llc_reset(&m_llc);
+			}
+			continue;
+		}
+
 		if (frame->length) {
 			bts_do_rate_ctr_add(bts, CTR_RLC_UL_PAYLOAD_BYTES, frame->length);
 
@@ -187,6 +199,18 @@ int gprs_rlcmac_ul_tbf::assemble_forward_llc(const gprs_rlc_data *_data)
 				"length=%d, is_complete=%d\n",
 				i + 1, frame->offset, frame->length,
 				frame->is_complete);
+
+			if (!llc_fits_in_current_frame(&m_llc, frame->length)) {
+				LOGPTBFUL(this, LOGL_NOTICE, "UL LLC PDU exceeds max length "
+					  "(%u + %u > %u), discarding\n",
+					  llc_frame_length(&m_llc), frame->length, LLC_MAX_LEN);
+				bts_do_rate_ctr_inc(bts, CTR_LLC_UL_DISCARDED);
+				llc_reset(&m_llc);
+				/* Discard until the end of this PDU (LI or CV=0) */
+				if (!frame->is_complete)
+					m_llc_discard = true;
+				continue;
+			}
 
 			llc_append_frame(&m_llc, data + frame->offset, frame->length);
 			llc_consume(&m_llc, frame->length);

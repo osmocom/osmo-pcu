@@ -12093,3 +12093,792 @@ MS(IMSI-001001000000001:TLLI-0xecc1f953:TA-220:MSCLS-11-0): - tbf: now used by 0
 DL_TBF(DL:TFI-0-0-0:G:IMSI-001001000000001:TLLI-0xecc1f953){ASSIGN}: Deallocated
 UL_ASS_TBF(DL:TFI-0-0-0:G:IMSI-001001000000001:TLLI-0xecc1f953){NONE}: Deallocated
 DL_ASS_TBF(DL:TFI-0-0-0:G:IMSI-001001000000001:TLLI-0xecc1f953){NONE}: Deallocated
+=== start test_tbf_ul_llc_overflow ===
+PDCH(bts=0,trx=0,ts=7) PDCH state: disabled => enabled
+Found first unallocated TRX=0 TFI=0
+MS requests Uplink resource on CCCH/RACH: ra=0x03 (8 bit) Fn=2654167 qta=31
+MS requests single TS uplink transmission (one phase packet access)
+Creating MS object
+MS(TA-220:MSCLS-0-0): + bts_rcv_rach: now used by 1 (bts_rcv_rach)
+[UL] algo A <single> (suggested TRX: -1): Alloc start
+- Skipping TS 0, because not enabled
+- Skipping TS 1, because not enabled
+- Skipping TS 2, because not enabled
+- Skipping TS 3, because not enabled
+- Skipping TS 4, because not enabled
+- Skipping TS 5, because not enabled
+- Skipping TS 6, because not enabled
+MS(TA-220:MSCLS-0-0) ********** UL-TBF starts here **********
+MS(TA-220:MSCLS-0-0) Allocating UL TBF
+UL_ASS_TBF{NONE}: Allocated
+DL_ASS_TBF{NONE}: Allocated
+UL_TBF{NEW}: Allocated
+UL_ACK_TBF{NONE}: Allocated
+TBF(UL:TFI-0-0--1:G){NEW} Assigning TS=7 TFI=0 USF=0
+PDCH(bts=0,trx=0,ts=7) Attaching TBF(UL:TFI-0-0-0:G){NEW}, 1 TBFs, USFs = 01, TFIs = 00000001.
+TBF(UL:TFI-0-0-0:G){NEW} Setting Control TS PDCH(bts=0,trx=0,ts=7)
+TBF(UL:TFI-0-0-0:G){NEW} Allocated: trx = 0, ul_slots = 80, dl_slots = 00
+MS(TA-220:MSCLS-0-0) Attaching UL TBF: TBF(UL:TFI-0-0-0:G){NEW}
+MS(TA-220:MSCLS-0-0:UL): + tbf: now used by 2 (bts_rcv_rach,tbf)
+UL_TBF(UL:TFI-0-0-0:G){NEW}: Received Event ASSIGN_ADD_CCCH
+TBF(UL:TFI-0-0-0:G){NEW} set ass. type CCCH [prev CCCH:0, PACCH:0]
+UL_TBF(UL:TFI-0-0-0:G){NEW}: state_chg to ASSIGN
+TBF(UL:TFI-0-0-0:G){ASSIGN} Starting timer X2002 [assignment (AGCH)] with 0 sec. 0 microsec
+TBF(UL:TFI-0-0-0:G){ASSIGN} Starting timer T3141 [Contention resolution (UL-TBF, CCCH)] with 10 sec. 0 microsec, cur_fn=2654167
+MS(TA-220:MSCLS-0-0:UL): - bts_rcv_rach: now used by 1 (tbf)
+Modifying MS object, TLLI = 0xffffffff, TA 220 -> 7
+Tx Immediate Assignment on AGCH: TRX=0 (ARFCN 0) TS=7 TA=7 TSC=0 TFI=0 USF=0
+UL_TBF(UL:TFI-0-0-0:G){ASSIGN}: Timeout of X2002
+UL_TBF(UL:TFI-0-0-0:G){ASSIGN}: Received Event ASSIGN_READY_CCCH
+UL_TBF(UL:TFI-0-0-0:G){ASSIGN}: state_chg to FLOW
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G){FLOW}
+TBF(UL:TFI-0-0-0:G){FLOW} UL DATA TFI=0 received (V(Q)=0 .. V(R)=0)
+MS(TA-7:MSCLS-0-0:UL) Link quality 12dB (old 12dB) left window [-256, 6], modifying uplink CS level: CS-1 -> CS-2
+TBF(UL:TFI-0-0-0:G){FLOW} Got CS-1 RLC data block: CV=15, BSN=0, SPB=0, PI=0, E=1, TI=1, bitoffs=24
+TBF(UL:TFI-0-0-0:G){FLOW} BSN 0 storing in window (0..63)
+TBF(UL:TFI-0-0-0:G){FLOW} data_length=20, data=f1 22 33 44 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G){FLOW} Decoded premier TLLI=0xf1223344 of UL DATA TFI=0.
+Modifying MS object, UL TLLI: 0xffffffff -> 0xf1223344, not yet confirmed
+UL_TBF(UL:TFI-0-0-0:G){FLOW}: Received Event FIRST_UL_DATA_RECVD
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 4, length=16, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=0 CV=15
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Scheduling Ack/Nack, because TLLI is included.
+UL_ACK_TBF(UL:TFI-0-0-0:G){NONE}: Received Event SCHED_ACK
+UL_ACK_TBF(UL:TFI-0-0-0:G){NONE}: state_chg to SCHED_UL_ACK
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=1 .. V(R)=1)
+MS(TLLI-0xf1223344:TA-7:MSCLS-0-0:UL) Link quality 12dB (old 12dB) left window [5, 8], modifying uplink CS level: CS-2 -> CS-3
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=1, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 1 storing in window (1..64)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=1 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=2 .. V(R)=2)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=2, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 2 storing in window (2..65)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=2 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=3 .. V(R)=3)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=3, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 3 storing in window (3..66)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=3 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=4 .. V(R)=4)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=4, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 4 storing in window (4..67)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=4 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=5 .. V(R)=5)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=5, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 5 storing in window (5..68)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=5 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=6 .. V(R)=6)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=6, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 6 storing in window (6..69)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=6 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=7 .. V(R)=7)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=7, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 7 storing in window (7..70)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=7 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=8 .. V(R)=8)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=8, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 8 storing in window (8..71)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=8 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=9 .. V(R)=9)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=9, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 9 storing in window (9..72)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=9 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=10 .. V(R)=10)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=10, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 10 storing in window (10..73)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=10 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=11 .. V(R)=11)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=11, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 11 storing in window (11..74)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=11 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=12 .. V(R)=12)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=12, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 12 storing in window (12..75)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=12 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=13 .. V(R)=13)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=13, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 13 storing in window (13..76)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=13 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=14 .. V(R)=14)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=14, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 14 storing in window (14..77)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=14 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=15 .. V(R)=15)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=15, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 15 storing in window (15..78)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=15 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=16 .. V(R)=16)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=16, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 16 storing in window (16..79)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=16 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=17 .. V(R)=17)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=17, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 17 storing in window (17..80)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=17 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=18 .. V(R)=18)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=18, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 18 storing in window (18..81)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=18 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=19 .. V(R)=19)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=19, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 19 storing in window (19..82)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=19 CV=15
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Scheduling Ack/Nack, because 20 frames received.
+UL_ACK_TBF(UL:TFI-0-0-0:G){SCHED_UL_ACK}: Received Event SCHED_ACK
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Sending Ack/Nack already scheduled, no need to re-schedule
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=20 .. V(R)=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=20, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 20 storing in window (20..83)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=20 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=21 .. V(R)=21)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=21, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 21 storing in window (21..84)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=21 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=22 .. V(R)=22)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=22, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 22 storing in window (22..85)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=22 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=23 .. V(R)=23)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=23, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 23 storing in window (23..86)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=23 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=24 .. V(R)=24)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=24, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 24 storing in window (24..87)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=24 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=25 .. V(R)=25)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=25, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 25 storing in window (25..88)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=25 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=26 .. V(R)=26)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=26, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 26 storing in window (26..89)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=26 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=27 .. V(R)=27)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=27, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 27 storing in window (27..90)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=27 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=28 .. V(R)=28)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=28, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 28 storing in window (28..91)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=28 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=29 .. V(R)=29)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=29, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 29 storing in window (29..92)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=29 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=30 .. V(R)=30)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=30, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 30 storing in window (30..93)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=30 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=31 .. V(R)=31)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=31, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 31 storing in window (31..94)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=31 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=32 .. V(R)=32)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=32, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 32 storing in window (32..95)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=32 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=33 .. V(R)=33)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=33, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 33 storing in window (33..96)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=33 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=34 .. V(R)=34)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=34, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 34 storing in window (34..97)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=34 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=35 .. V(R)=35)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=35, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 35 storing in window (35..98)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=35 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=36 .. V(R)=36)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=36, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 36 storing in window (36..99)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=36 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=37 .. V(R)=37)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=37, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 37 storing in window (37..100)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=37 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=38 .. V(R)=38)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=38, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 38 storing in window (38..101)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=38 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=39 .. V(R)=39)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=39, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 39 storing in window (39..102)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=39 CV=15
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Scheduling Ack/Nack, because 20 frames received.
+UL_ACK_TBF(UL:TFI-0-0-0:G){SCHED_UL_ACK}: Received Event SCHED_ACK
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Sending Ack/Nack already scheduled, no need to re-schedule
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=40 .. V(R)=40)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=40, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 40 storing in window (40..103)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=40 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=41 .. V(R)=41)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=41, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 41 storing in window (41..104)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=41 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=42 .. V(R)=42)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=42, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 42 storing in window (42..105)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=42 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=43 .. V(R)=43)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=43, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 43 storing in window (43..106)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=43 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=44 .. V(R)=44)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=44, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 44 storing in window (44..107)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=44 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=45 .. V(R)=45)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=45, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 45 storing in window (45..108)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=45 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=46 .. V(R)=46)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=46, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 46 storing in window (46..109)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=46 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=47 .. V(R)=47)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=47, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 47 storing in window (47..110)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=47 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=48 .. V(R)=48)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=48, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 48 storing in window (48..111)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=48 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=49 .. V(R)=49)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=49, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 49 storing in window (49..112)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=49 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=50 .. V(R)=50)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=50, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 50 storing in window (50..113)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=50 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=51 .. V(R)=51)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=51, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 51 storing in window (51..114)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=51 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=52 .. V(R)=52)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=52, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 52 storing in window (52..115)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=52 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=53 .. V(R)=53)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=53, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 53 storing in window (53..116)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=53 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=54 .. V(R)=54)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=54, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 54 storing in window (54..117)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=54 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=55 .. V(R)=55)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=55, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 55 storing in window (55..118)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=55 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=56 .. V(R)=56)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=56, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 56 storing in window (56..119)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=56 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=57 .. V(R)=57)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=57, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 57 storing in window (57..120)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=57 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=58 .. V(R)=58)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=58, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 58 storing in window (58..121)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=58 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=59 .. V(R)=59)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=59, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 59 storing in window (59..122)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=59 CV=15
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Scheduling Ack/Nack, because 20 frames received.
+UL_ACK_TBF(UL:TFI-0-0-0:G){SCHED_UL_ACK}: Received Event SCHED_ACK
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Sending Ack/Nack already scheduled, no need to re-schedule
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=60 .. V(R)=60)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=60, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 60 storing in window (60..123)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=60 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=61 .. V(R)=61)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=61, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 61 storing in window (61..124)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=61 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=62 .. V(R)=62)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=62, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 62 storing in window (62..125)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=62 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=63 .. V(R)=63)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=63, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 63 storing in window (63..126)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=63 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=64 .. V(R)=64)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=64, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 64 storing in window (64..127)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=64 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=65 .. V(R)=65)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=65, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 65 storing in window (65..0)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=65 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=66 .. V(R)=66)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=66, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 66 storing in window (66..1)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=66 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=67 .. V(R)=67)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=67, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 67 storing in window (67..2)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=67 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=68 .. V(R)=68)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=68, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 68 storing in window (68..3)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=68 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=69 .. V(R)=69)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=69, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 69 storing in window (69..4)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=69 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=70 .. V(R)=70)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=70, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 70 storing in window (70..5)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=70 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=71 .. V(R)=71)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=71, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 71 storing in window (71..6)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=71 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=72 .. V(R)=72)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=72, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 72 storing in window (72..7)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=72 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=73 .. V(R)=73)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=73, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 73 storing in window (73..8)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=73 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=74 .. V(R)=74)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=74, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 74 storing in window (74..9)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=74 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=75 .. V(R)=75)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=75, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 75 storing in window (75..10)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=75 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=76 .. V(R)=76)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=76, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 76 storing in window (76..11)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=76 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=77 .. V(R)=77)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=15, BSN=77, SPB=0, PI=0, E=1, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 77 storing in window (77..12)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 starts at offset 0, length=20, is_complete=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL LLC PDU exceeds max length (1536 + 20 > 1543), discarding
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=77 CV=15
+PDCH(bts=0,trx=0,ts=7) Got CS-1 RLC block: R=0, SI=0, TFI=0, CPS=0, RSB=0, rc=184
+PDCH(bts=0,trx=0,ts=7) FN=2654167 Rx UL DATA from unexpected TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW}
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} UL DATA TFI=0 received (V(Q)=78 .. V(R)=78)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Got CS-1 RLC data block: CV=0, BSN=78, SPB=0, PI=0, E=0, TI=0, bitoffs=24
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} BSN 78 storing in window (78..13)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} data_length=20, data=17 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Assembling frames: (len=20)
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 1 completes the discarded oversized LLC PDU
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Frame 2 starts at offset 6, length=14, is_complete=1
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} complete UL frame len=14
+LLC [PCU -> SGSN] TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} len=14
+No bctx
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} No gaps in received block, last block: BSN=78 CV=0
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FLOW} Finished with UL TBF
+UL_TBF(UL:TFI-0-0-0:G){FLOW}: Received Event LAST_UL_DATA_RECVD
+UL_TBF(UL:TFI-0-0-0:G){FLOW}: state_chg to FINISHED
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FINISHED} Scheduling final Ack/Nack, because all data was received and last block has CV==0.
+UL_ACK_TBF(UL:TFI-0-0-0:G){SCHED_UL_ACK}: Received Event SCHED_ACK
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FINISHED} Sending Ack/Nack already scheduled, no need to re-schedule
+=== end test_tbf_ul_llc_overflow ===
+MS(TLLI-0xf1223344:TA-7:MSCLS-0-0:UL) Destroying MS object
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FINISHED} free
+TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FINISHED} stopping timer T3141 [freeing TBF]
+PDCH(bts=0,trx=0,ts=7) Detaching TBF(UL:TFI-0-0-0:G:TLLI-0xf1223344){FINISHED}, 1 TBFs, USFs = 01, TFIs = 00000001.
+MS(TLLI-0xf1223344:TA-7:MSCLS-0-0:UL) Detaching TBF: TBF(UL:G:TLLI-0xf1223344){FINISHED}
+MS(TLLI-0xf1223344:TA-7:MSCLS-0-0): - tbf: now used by 0 (-)
+********** UL-TBF ends here **********
+UL_ACK_TBF(UL:TFI-0-0-0:G){SCHED_UL_ACK}: Deallocated
+UL_TBF(UL:TFI-0-0-0:G){FINISHED}: Deallocated
+UL_ASS_TBF(UL:TFI-0-0-0:G){NONE}: Deallocated
+DL_ASS_TBF(UL:TFI-0-0-0:G){NONE}: Deallocated

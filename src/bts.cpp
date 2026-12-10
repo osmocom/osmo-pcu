@@ -148,6 +148,7 @@ static const struct rate_ctr_desc bts_ctr_description[] = {
 	{ "llc:scheduled",		"Scheduled Frames     "},
 	{ "llc:dl_bytes",               "RLC encapsulated PDUs"},
 	{ "llc:ul_bytes",               "full PDUs received   "},
+	{ "llc:ul_discarded",		"Discarded oversized UL PDUs"},
 	{ "pch:requests",		"PCH requests sent    "},
 	{ "pch:requests:already",	"PCH requests on subscriber already being paged"},
 	{ "pch:requests:timeout",	"PCH requests timeout "},

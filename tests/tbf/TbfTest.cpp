@@ -2703,6 +2703,79 @@ static void test_tbf_li_decoding(void)
 }
 
 /*
+ * Test that an UL LLC PDU exceeding LLC_MAX_LEN is discarded (and does not
+ * overflow the LLC buffer), and that a following PDU is still assembled.
+ */
+static void test_tbf_ul_llc_overflow(void)
+{
+	the_pcu = prepare_pcu();
+	struct gprs_rlcmac_bts *bts = bts_alloc(the_pcu, 0);
+	struct gprs_rlcmac_pdch *pdch;
+	int ts_no = 7;
+	uint32_t fn = DUMMY_FN;
+	uint32_t tlli = 0xf1223344;
+	uint16_t qta = 31;
+	gprs_rlcmac_ul_tbf *ul_tbf;
+	uint8_t data_msg[GSM_MACBLOCK_LEN];
+	unsigned int bsn = 0, sent = 0;
+	int tfi;
+
+	fprintf(stderr, "=== start %s ===\n", __func__);
+
+	setup_bts(bts, ts_no);
+	pdch = &bts->trx[0].pdch[ts_no];
+
+	tfi = bts_tfi_find_free(bts, GPRS_RLCMAC_UL_TBF, &pdch->trx->trx_no, -1);
+
+	/* One-phase access: X2002 = 0 lets the TBF move to FLOW immediately */
+	OSMO_ASSERT(osmo_tdef_set(the_pcu->T_defs, -2002, 0, OSMO_TDEF_MS) == 0);
+	bts_handle_rach(bts, 0x03, fn, qta);
+	ul_tbf = bts_ul_tbf_by_tfi(bts, tfi, pdch->trx->trx_no, pdch->ts_no);
+	OSMO_ASSERT(ul_tbf != NULL);
+	osmo_select_main(0);
+	OSMO_ASSERT(ul_tbf->state_is(TBF_ST_FLOW));
+
+	/* BSN 0: CS-1, CV=15, TI=1 (TLLI), E=1 (no LI) */
+	memset(data_msg, GSM_MACBLOCK_PADDING, sizeof(data_msg));
+	data_msg[0] = (15 << 2); /* PT=0 (data), CV=15 */
+	data_msg[1] = (tfi << 1) | 1; /* TFI, TI=1 */
+	data_msg[2] = (bsn << 1) | 1; /* BSN, E=1 */
+	osmo_store32be(tlli, &data_msg[3]); /* TLLI (big endian for GPRS) */
+	pdch->rcv_block(&data_msg[0], sizeof(data_msg), fn, &meas);
+	sent += sizeof(data_msg) - 3 - 4;
+	bsn++;
+
+	/* BSN 1..N: CS-1, CV=15, TI=0, E=1 (no LI): a single never-ending PDU */
+	while (sent <= LLC_MAX_LEN) {
+		memset(data_msg, GSM_MACBLOCK_PADDING, sizeof(data_msg));
+		data_msg[0] = (15 << 2);
+		data_msg[1] = (tfi << 1);
+		data_msg[2] = (bsn << 1) | 1;
+		pdch->rcv_block(&data_msg[0], sizeof(data_msg), fn, &meas);
+		sent += sizeof(data_msg) - 3;
+		bsn++;
+	}
+	OSMO_ASSERT(bsn < 128);
+	OSMO_ASSERT(llc_frame_length(&ul_tbf->m_llc) <= LLC_MAX_LEN);
+	OSMO_ASSERT(rate_ctr_group_get_ctr(bts->ratectrs, CTR_LLC_UL_DISCARDED)->current == 1);
+
+	/* Last block: CV=0, E=0, LI=5 (M=1, E=1): 5 octets terminate the
+	 * discarded PDU, the remaining 14 octets form a new complete PDU */
+	memset(data_msg, GSM_MACBLOCK_PADDING, sizeof(data_msg));
+	data_msg[0] = (0 << 2);
+	data_msg[1] = (tfi << 1);
+	data_msg[2] = (bsn << 1) | 0;
+	data_msg[3] = (5 << 2) | (1 << 1) | 1;
+	pdch->rcv_block(&data_msg[0], sizeof(data_msg), fn, &meas);
+
+	OSMO_ASSERT(rate_ctr_group_get_ctr(bts->ratectrs, CTR_LLC_UL_DISCARDED)->current == 1);
+	OSMO_ASSERT(llc_frame_length(&ul_tbf->m_llc) == 0);
+
+	fprintf(stderr, "=== end %s ===\n", __func__);
+	TALLOC_FREE(the_pcu);
+}
+
+/*
  * Test that a bit within the uncompressed bitmap whose BSN is not within
  * the transmit window shall be ignored. See section 9.1.8.2.4 of 44.060
  * version 7.27.0 Release 7.
@@ -3555,6 +3628,7 @@ int main(int argc, char **argv)
 	test_packet_access_rej_prr();
 	test_packet_access_rej_prr_no_other_tbfs();
 	test_ms_merge_dl_tbf_different_trx();
+	test_tbf_ul_llc_overflow();
 
 	if (getenv("TALLOC_REPORT_FULL"))
 		talloc_report_full(tall_pcu_ctx, stderr);

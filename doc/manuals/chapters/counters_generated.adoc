@@ -114,6 +114,7 @@ These counters and their description are based on OsmoPCU 0.9.0.244-de96 (OsmoPC
 | llc:scheduled | <<bts_llc:scheduled>> | Scheduled Frames
 | llc:dl_bytes | <<bts_llc:dl_bytes>> | RLC encapsulated PDUs
 | llc:ul_bytes | <<bts_llc:ul_bytes>> | full PDUs received
+| llc:ul_discarded | <<bts_llc:ul_discarded>> | Discarded oversized UL PDUs
 | pch:requests | <<bts_pch:requests>> | PCH requests sent
 | pch:requests:timeout | <<bts_pch:requests:timeout>> | PCH requests timeout
 | rach:requests | <<bts_rach:requests>> | RACH requests received

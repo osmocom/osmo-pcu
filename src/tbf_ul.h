@@ -102,6 +102,7 @@ struct gprs_rlcmac_ul_tbf : public gprs_rlcmac_tbf {
 	int32_t m_rx_counter; /* count all received blocks */
 	uint8_t m_usf[8];	/* list USFs per PDCH (timeslot), initialized to USF_INVALID */
 	bool m_contention_resolution_done; /* set after done */
+	bool m_llc_discard; /* discard UL data until the end of the current (oversized) LLC PDU */
 
 	struct rate_ctr_group *m_ul_gprs_ctrs;
 	struct rate_ctr_group *m_ul_egprs_ctrs;
